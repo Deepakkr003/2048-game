@@ -1,0 +1,62 @@
+*::before, *::after {
+  box-sizing: border-box;
+  font-family: Arial;
+}
+
+body {
+  background-color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vmin;
+  margin: 0;
+  font-size: 7.5vmin;
+}
+
+#game-board {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-size), var(--cell-size));
+  grid-template-rows: repeat(var(--grid-size), var(--cell-size));
+  position: relative;
+  background-color: #ccc;
+  border: 1vmin;
+  border-radius: 1vmin;
+  padding: var(--cell-gap);
+  gap : var(--cell-gap);
+}
+
+.cell {
+  background-color: #AAA;
+  border-radius: 1vmin;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2.5vmin;
+  font-weight: bold;
+  color: #333;
+}
+
+.tile {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: var(--cell-size);
+  height: var(--cell-size);
+  background-color: hsl(200, 50%, var(--background-lightness));
+  color: hsl(200, 25%, var(--text-lightness));
+  border-radius: 1vmin;
+  top: calc(var(--x)*(var(--cell-size) + (var(--cell-gap))) + var(--cell-gap));
+  left: calc(var(--y)*(var(--cell-size) + (var(--cell-gap))) + var(--cell-gap)); 
+  font-size: 5vmin;
+  font-weight: bold;
+  animation: show 200ms ease-in-out;
+  transition: 100ms ease-in-out;
+}
+
+@keyframes show {
+  0% {
+    opacity: .5;
+    transform: scale(0);
+  }
+}
